@@ -71,6 +71,14 @@ public class SpecialtyService {
         return SpecialtyMapper.toResponse(specialtyRepository.save(specialty));
     }
 
+    /** Reactiva una especialidad desactivada. */
+    @Transactional
+    public SpecialtyResponse activate(Long id) {
+        Specialty specialty = findById(id);
+        specialty.activate();
+        return SpecialtyMapper.toResponse(specialtyRepository.save(specialty));
+    }
+
     private Specialty findById(Long id) {
         return specialtyRepository.findById(id).orElseThrow(SpecialtyNotFoundException::new);
     }
