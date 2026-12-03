@@ -129,6 +129,15 @@ public class DoctorService {
         doctorRepository.saveAndFlush(doctor);
     }
 
+    // NUEVO
+    /** Reactiva un médico desactivado. */
+    @Transactional
+    public DoctorResponse activate(Long id) {
+        Doctor doctor = find(id);
+        doctor.activate();
+        return DoctorResponse.from(doctorRepository.saveAndFlush(doctor));
+    }
+
     private Doctor find(Long id) {
         return doctorRepository.findDetailedById(id)
                 .orElseThrow(() -> new NotFoundException("El médico no existe."));

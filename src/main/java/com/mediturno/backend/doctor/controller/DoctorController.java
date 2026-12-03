@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -78,6 +79,12 @@ public class DoctorController {
     public ResponseEntity<Void> deactivate(@PathVariable Long id) {
         doctorService.deactivate(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // NUEVO
+    @PatchMapping("/{id}/activate")
+    public DoctorResponse activate(@PathVariable Long id) {
+        return doctorService.activate(id);
     }
 
     @GetMapping("/{id}/schedule/rules")
