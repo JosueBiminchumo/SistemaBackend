@@ -69,6 +69,15 @@ public class SpecialtyService {
         repository.saveAndFlush(specialty);
     }
 
+    // NUEVO
+    /** Reactiva una especialidad desactivada. */
+    @Transactional
+    public SpecialtyResponse activate(Long id) {
+        Specialty specialty = find(id);
+        specialty.activate();
+        return SpecialtyResponse.from(repository.saveAndFlush(specialty));
+    }
+
     public Specialty findActive(Long id) {
         Specialty specialty = find(id);
         if (!specialty.isActive()) {

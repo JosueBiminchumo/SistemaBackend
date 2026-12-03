@@ -54,6 +54,11 @@ public class Specialty {
         this.active = false;
     }
 
+    // NUEVO
+    public void activate() {
+        this.active = true;
+    }
+
     public Long getId() {
         return id;
     }
